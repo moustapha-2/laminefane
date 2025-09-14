@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <!--
+    Portfolio Professionnel - Lamine Fane
+    Conçu par Canva Code
+    Style : élégant, minimaliste, technologique
+    Palette : bleu nuit, blanc, gris clair, cyan lumineux
+    Remarque importante :
+    - Tout est contenu dans UN SEUL fichier (HTML + CSS + JS).
+    - Les "images" sont des SVG intégrés pour éviter toute dépendance externe.
+    - Le bouton "Télécharger mon CV" est une démo qui génère un fichier local.
+    - Le formulaire de contact est une démo (pas d’envoi réel de mail côté front).
+  -->
+
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lamine Fane - Portfolio | Réseaux & Sécurité IoT</title>
+  <meta name="description" content="Portfolio de Lamine Fane, Technicien Supérieur en Réseaux et Sécurité Internet des Objets : réseaux, cybersécurité, IoT, web, domotique, maintenance électronique." />
+
+  <!-- Tailwind CSS CDN (design moderne et responsive) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    /* Configuration Tailwind : couleurs personnalisées (bleu nuit, cyan, gris) */
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            night: {
+              900: '#0a1020', // Bleu nuit profond (fond principal)
+              800: '#0f1733', // Variante
+              700: '#121b3f'  // Variante
+            },
+            cyanx: {
+              400: '#2de1ff', // Cyan lumineux (accents)
+              500: '#00d4ff',
+              600: '#00b8e6'
+            },
+            grayx: {
+              100: '#f5f7fb',
+              300: '#cfd6e4',
+              400: '#a7b0c4',
+              500: '#8d98b3',
+              600: '#6b748a',
+              700: '#545c70'
+            }
+          },
+          boxShadow: {
+            cyanGlow: '0 0 0 0 rgba(45,225,255,0), 0 10px 30px -12px rgba(45,225,255,.35)',
+            cyanGlowStrong: '0 10px 40px -10px rgba(45,225,255,0.6)',
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', 'Apple Color Emoji', 'Segoe UI Emoji']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Police Inter (propre et lisible) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ------- Styles additionnels (complément Tailwind) ------- */
+    html, body { scroll-behavior: smooth; }
+
+    /* Effet halo cyan au survol pour cartes et boutons */
+    .hover-glow {
+      transition: transform .35s ease, box-shadow .35s ease, filter .35s ease;
+    }
+    .hover-glow:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 12px 40px -12px rgba(45,225,255,0.55);
+      filter: drop-shadow(0 0 10px rgba(45,225,255,0.35));
+    }
+
+    /* Halo subtil au survol pour CTA */
+    .cta-glow:hover {
+      box-shadow: 0 12px 40px -12px rgba(45,225,255,0.65), inset 0 0 0 1px rgba(255,255,255,.08);
+      transform: translateY(-2px);
+    }
+
+    /* Timeline: lignes connectées */
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 1rem;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, rgba(45,225,255,.8), rgba(45,225,255,.05));
+    }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: calc(1rem - 6px);
+      top: .75rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 9999px;
+      background: #2de1ff;
+      box-shadow: 0 0 0 4px rgba(45,225,255,0.15);
+    }
+
+    /* Grille responsive plus douce sur larges écrans */
+    @media (min-width: 1280px) {
+      .section-max { max-width: 1152px; }
+    }
+
+    /* Canvas de fond (réseau de particules/circuits) */
+    #bg-network {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      opacity: .25; /* Discret pour garder la lisibilité du texte */
+    }
+
+    /* Modals (overlay + animation) */
+    .modal-backdrop {
+      background: radial-gradient(1200px 600px at 50% -10%, rgba(0, 212, 255, .22), rgba(10,16,32,.88) 40%, rgba(10,16,32,.96) 70%);
+      transition: opacity .25s ease;
+    }
+    .modal-content {
+      transform: translateY(10px) scale(.98);
+      opacity: 0;
+      transition: transform .25s ease, opacity .25s ease;
+    }
+    .modal-open .modal-content {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    /* Badges de compétences */
+    .skill-badge {
+      background: rgba(45,225,255,.08);
+      border: 1px solid rgba(45,225,255,.25);
+    }
+
+    /* Sélecteur de focus accessible + halo cyan */
+    .focus-cyan:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(45,225,255,.5);
+    }
+
+    /* Petites améliorations d'anti-crénelage SVG */
+    svg { shape-rendering: geometricPrecision; }
+  </style>
+</head>
+
+<body class="bg-night-900 text-grayx-100 font-sans selection:bg-cyanx-500/30 selection:text-white">
+  <!-- Navigation fixe (ancrages vers sections) -->
+  <header class="fixed top-0 left-0 right-0 z-30 backdrop-blur supports-[backdrop-filter]:bg-night-900/60 border-b border-white/5">
+    <nav class="mx-auto px-6 lg:px-10 section-max">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo/Monogramme (SVG) -->
+        <a href="#accueil" class="group inline-flex items-center gap-3 focus-cyan">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-gradient-to-br from-cyanx-600 to-cyanx-400 text-night-900 font-extrabold shadow-cyanGlow">
+            LF
+          </span>
+          <div class="leading-tight">
+            <span class="block font-semibold tracking-wide">Lamine Fane</span>
+            <span class="block text-xs text-grayx-400 group-hover:text-grayx-300 transition-colors">Réseaux & Sécurité IoT</span>
+          </div>
+        </a>
+
+        <!-- Liens de nav -->
+        <div class="hidden md:flex items-center gap-6 text-sm">
+          <a class="text-grayx-300 hover:text-white transition-colors focus-cyan" href="#apropos">À propos</a>
+          <a class="text-grayx-300 hover:text-white transition-colors focus-cyan" href="#cv">CV</a>
+          <a class="text-grayx-300 hover:text-white transition-colors focus-cyan" href="#services">Services</a>
+          <a class="text-grayx-300 hover:text-white transition-colors focus-cyan" href="#projets">Projets</a>
+          <a class="text-grayx-100 bg-cyanx-500/10 hover:bg-cyanx-500/20 border border-cyanx-500/30 text-cyanx-400 px-4 py-2 rounded-lg transition-colors focus-cyan" href="#contact">Contact</a>
+        </div>
+
+        <!-- Bouton menu mobile -->
+        <button id="btnMenu" class="md:hidden text-grayx-300 hover:text-white focus-cyan" aria-label="Ouvrir le menu">
+          <!-- Icône burger -->
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" class="pointer-events-none">
+            <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Menu mobile -->
+      <div id="mobileMenu" class="md:hidden hidden pb-4">
+        <div class="flex flex-col gap-2">
+          <a class="px-3 py-2 rounded-md hover:bg-white/5 focus-cyan" href="#apropos">À propos</a>
+          <a class="px-3 py-2 rounded-md hover:bg-white/5 focus-cyan" href="#cv">CV</a>
+          <a class="px-3 py-2 rounded-md hover:bg-white/5 focus-cyan" href="#services">Services</a>
+          <a class="px-3 py-2 rounded-md hover:bg-white/5 focus-cyan" href="#projets">Projets</a>
+          <a class="px-3 py-2 rounded-md bg-cyanx-500/10 border border-cyanx-500/30 text-cyanx-400 hover:bg-cyanx-500/20 focus-cyan" href="#contact">Contact</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="relative">
+    <!-- Section Accueil / Hero avec fond réseau de particules -->
+    <section id="accueil" class="relative min-h-[90vh] flex items-center overflow-hidden">
+      <!-- Canvas d'arrière-plan (réseau de particules connectées) -->
+      <canvas id="bg-network" aria-hidden="true"></canvas>
+
+      <!-- Dégradé radial doux derrière le contenu pour le contraste -->
+      <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(800px 400px at 65% 20%, rgba(0,212,255,.12), rgba(10,16,32,0) 55%);"></div>
+
+      <div class="relative z-10 mx-auto px-6 lg:px-10 section-max py-28 md:py-36 text-center">
+        <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight">
+          <span class="bg-clip-text text-transparent bg-gradient-to-r from-white via-white to-cyanx-400">Lamine Fane</span>
+        </h1>
+        <p class="mt-5 text-lg md:text-xl text-grayx-300 max-w-3xl mx-auto">
+          Technicien Supérieur en Réseaux et Sécurité Internet des Objets
+        </p>
+
+        <!-- CTA principal -->
+        <div class="mt-10 flex items-center justify-center gap-4">
+          <a href="#apropos" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-cyanx-500/20 border border-cyanx-500/40 text-cyanx-400 font-semibold hover:text-white hover:bg-cyanx-500/30 cta-glow focus-cyan">
+            Découvrir mon portfolio
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M5 12h14m-7-7l7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a href="#contact" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/5 border border-white/10 text-white hover:bg-white/10 focus-cyan">
+            Me contacter
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section À propos -->
+    <section id="apropos" class="relative py-20 md:py-28">
+      <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(700px 350px at 15% 10%, rgba(0,184,230,.12), rgba(10,16,32,0) 60%);"></div>
+
+      <div class="mx-auto px-6 lg:px-10 section-max">
+        <div class="grid md:grid-cols-[280px,1fr] gap-10 items-start">
+          <!-- Photo / Avatar circulaire (SVG intégré) -->
+          <div class="flex justify-center md:justify-start">
+            <div class="relative w-48 h-48 md:w-56 md:h-56 rounded-full p-1 bg-gradient-to-br from-cyanx-600 to-cyanx-400 shadow-cyanGlow">
+              <div id="avatarSlot" class="w-full h-full rounded-full bg-night-800 flex items-center justify-center overflow-hidden">
+                <!-- Avatar par défaut en SVG -->
+                <svg viewBox="0 0 128 128" class="w-40 h-40 text-grayx-400">
+                  <circle cx="64" cy="64" r="62" fill="url(#grad)" opacity="0.15" />
+                  <defs>
+                    <linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#2de1ff" />
+                      <stop offset="100%" stop-color="#00b8e6" />
+                    </linearGradient>
+                  </defs>
+                  <circle cx="64" cy="50" r="22" fill="currentColor"/>
+                  <path d="M27 104c5-20 24-32 37-32s32 12 37 32" fill="currentColor"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Texte de présentation -->
+          <div>
+            <h2 class="text-2xl md:text-3xl font-bold">À propos</h2>
+            <p class="mt-4 text-grayx-300 leading-relaxed">
+              Ma spécialité : relier le monde physique au numérique en toute sécurité. Passionné par les technologies réseaux, l’IoT et la cybersécurité,
+              je conçois et sécurise des infrastructures connectées fiables et performantes.
+            </p>
+            <p class="mt-4 text-grayx-300 leading-relaxed">
+              Mon parcours m’a permis de travailler sur la configuration réseau (serveurs, routeurs, switches), la protection des objets connectés (ESP32, capteurs)
+              et le développement web, afin de créer des solutions complètes, documentées et orientées résultats.
+            </p>
+
+            <!-- Points clés -->
+            <div class="mt-6 flex flex-wrap gap-2">
+              <span class="skill-badge text-cyanx-400 px-3 py-1.5 rounded-lg text-sm">Réseaux</span>
+              <span class="skill-badge text-cyanx-400 px-3 py-1.5 rounded-lg text-sm">Sécurité IoT</span>
+              <span class="skill-badge text-cyanx-400 px-3 py-1.5 rounded-lg text-sm">Développement Web</span>
+              <span class="skill-badge text-cyanx-400 px-3 py-1.5 rounded-lg text-sm">Domotique</span>
+              <span class="skill-badge text-cyanx-400 px-3 py-1.5 rounded-lg text-sm">Maintenance Électronique</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section CV -->
+    <section id="cv" class="relative py-20 md:py-28">
+      <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(800px 400px at 85% 15%, rgba(0,184,230,.10), rgba(10,16,32,0) 60%);"></div>
+
+      <div class="mx-auto px-6 lg:px-10 section-max">
+        <div class="flex items-center justify-between gap-6 flex-wrap">
+          <h2 class="text-2xl md:text-3xl font-bold">CV</h2>
+          <!-- Bouton Téléchargement (DEMO) : génère un fichier local -->
+          <button id="btnCv" class="hover-glow inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-cyanx-500/20 border border-cyanx-500/40 text-cyanx-400 font-semibold focus-cyan">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Télécharger mon CV
+            <span class="text-[11px] text-grayx-400 ml-1">(Démo)</span>
+          </button>
+        </div>
+
+        <!-- Compétences principales -->
+        <div class="mt-8 grid md:grid-cols-4 sm:grid-cols-2 grid-cols-1 gap-5">
+          <!-- Carte compétence : Réseaux -->
+          <div class="hover-glow rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+            <div class="flex items-center gap-3">
+              <!-- Icône réseau -->
+              <svg width="28" height="28" viewBox="0 0 24 24" class="text-cyanx-400">
+                <path d="M6 7h12M4 12h16M2 17h20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                <circle cx="6" cy="7" r="2" fill="currentColor"/>
+                <circle cx="18" cy="7" r="2" fill="currentColor"/>
+                <circle cx="4" cy="12" r="2" fill="currentColor"/>
+                <circle cx="20" cy="12" r="2" fill="currentColor"/>
+                <circle cx="2" cy="17" r="2" fill="currentColor"/>
+                <circle cx="22" cy="17" r="2" fill="currentColor"/>
+              </svg>
+              <h3 class="font-semibold">Réseaux</h3>
+            </div>
+            <p class="mt-3 text-sm text-grayx-400">Configuration, routage, VLAN, QoS, haute disponibilité.</p>
+          </div>
+
+          <!-- Icône Sécurité -->
+          <div class="hover-glow rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+            <div class="flex items-center gap-3">
+              <svg width="28" height="28" viewBox="0 0 24 24" class="text-cyanx-400">
+                <path d="M12 3l7 3v6c0 5-3.5 7.5-7 9-3.5-1.5-7-4-7-9V6l7-3z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M9.5 12.5l2 2 3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <h3 class="font-semibold">Cybersécurité</h3>
+            </div>
+            <p class="mt-3 text-sm text-grayx-400">Hardening, segmentation, supervision, réponse aux incidents.</p>
+          </div>
+
+          <!-- Icône IoT -->
+          <div class="hover-glow rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+            <div class="flex items-center gap-3">
+              <svg width="28" height="28" viewBox="0 0 24 24" class="text-cyanx-400">
+                <circle cx="12" cy="12" r="3" fill="currentColor"/>
+                <path d="M3 12h6M15 12h6M12 3v6M12 15v6M5 5l4 4M15 15l4 4M5 19l4-4M15 9l4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+              <h3 class="font-semibold">IoT</h3>
+            </div>
+            <p class="mt-3 text-sm text-grayx-400">ESP32, capteurs, télémetrie, sécurité des objets connectés.</p>
+          </div>
+
+          <!-- Icône Web -->
+          <div class="hover-glow rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+            <div class="flex items-center gap-3">
+              <svg width="28" height="28" viewBox="0 0 24 24" class="text-cyanx-400">
+                <rect x="3" y="4" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M3 9h18M8 17h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+              <h3 class="font-semibold">Développement Web</h3>
+            </div>
+            <p class="mt-3 text-sm text-grayx-400">Sites modernes, responsifs, dashboards et intégrations.</p>
+          </div>
+        </div>
+
+        <!-- Timeline (Formations & Expériences) -->
+        <div class="mt-10 grid md:grid-cols-2 gap-6">
+          <div class="relative timeline bg-white/[0.03] border border-white/10 rounded-2xl p-6">
+            <h3 class="font-semibold text-white/90">Formation</h3>
+            <div class="mt-4 space-y-6">
+              <div class="relative timeline-item pl-10">
+                <h4 class="font-semibold">Technicien Supérieur - Réseaux & Sécurité IoT</h4>
+                <p class="text-sm text-grayx-400">Focus : réseaux, IoT (ESP32, capteurs), cybersécurité, cloud</p>
+              </div>
+              <div class="relative timeline-item pl-10">
+                <h4 class="font-semibold">Certifications complémentaires</h4>
+                <p class="text-sm text-grayx-400">Réseaux, sécurité, bonnes pratiques Dev & sysadmin</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative timeline bg-white/[0.03] border border-white/10 rounded-2xl p-6">
+            <h3 class="font-semibold text-white/90">Expériences</h3>
+            <div class="mt-4 space-y-6">
+              <div class="relative timeline-item pl-10">
+                <h4 class="font-semibold">Configuration & optimisation réseaux</h4>
+                <p class="text-sm text-grayx-400">Entreprises et bâtiments : serveurs, routeurs, switches, cloud</p>
+              </div>
+              <div class="relative timeline-item pl-10">
+                <h4 class="font-semibold">Sécurité des objets connectés</h4>
+                <p class="text-sm text-grayx-400">Protection, supervision et durcissement d’environnements IoT</p>
+              </div>
+              <div class="relative timeline-item pl-10">
+                <h4 class="font-semibold">Développement d’applications</h4>
+                <p class="text-sm text-grayx-400">Web apps et outils internes pour gestion et dashboards</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Services -->
+    <section id="services" class="relative py-20 md:py-28">
+      <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(900px 350px at 50% 0%, rgba(0,212,255,.08), rgba(10,16,32,0) 60%);"></div>
+
+      <div class="mx-auto px-6 lg:px-10 section-max">
+        <h2 class="text-2xl md:text-3xl font-bold">Services</h2>
+
+        <div class="mt-8 grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-6">
+          <!-- Carte Service : Configuration Réseaux -->
+          <article class="hover-glow rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+            <div class="flex items-start gap-4">
+              <!-- Icône Switch/Server -->
+              <div class="shrink-0 text-cyanx-400">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
+                  <rect x="3" y="4" width="18" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/>
+                  <rect x="3" y="12" width="18" height="8" rx="1.5" stroke="currentColor" stroke-width="1.6"/>
+                  <circle cx="7" cy="7" r="1" fill="currentColor"/>
+                  <circle cx="11" cy="7" r="1" fill="currentColor"/>
+                  <circle cx="15" cy="7" r="1" fill="currentColor"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-lg">Configuration Réseaux</h3>
+                <p class="mt-2 text-grayx-400">Installation et configuration pour entreprises et bâtiments. Optimisation et sécurisation des infrastructures. Serveurs, routeurs, switches, solutions cloud.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Carte Service : Sécurité IoT -->
+          <article class="hover-glow rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+            <div class="flex items-start gap-4">
+              <!-- Icône Bouclier IoT -->
+              <div class="shrink-0 text-cyanx-400">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 3l7 3v6c0 5-3.5 7.5-7 9-3.5-1.5-7-4-7-9V6l7-3z" stroke="currentColor" stroke-width="1.6"/>
+                  <circle cx="12" cy="12" r="2" fill="currentColor"/>
+                  <path d="M12 8v-2M12 18v-2M8 12H6M18 12h-2M9 9l-1.5-1.5M15 15l1.5 1.5M9 15l-1.5 1.5M15 9l1.5-1.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-lg">Sécurité IoT</h3>
+                <p class="mt-2 text-grayx-400">Cybersécurité pour objets connectés. Surveillance et protection des capteurs et modules IoT (ESP32, etc.).</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Carte Service : Développement Web & Apps -->
+          <article class="hover-glow rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+            <div class="flex items-start gap-4">
+              <!-- Icône Code -->
+              <div class="shrink-0 text-cyanx-400">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
+                  <path d="M8 8l-4 4 4 4M16 8l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  <rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.6"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-lg">Développement Web & Applications</h3>
+                <p class="mt-2 text-grayx-400">Sites web modernes et responsives. Applications personnalisées pour gestion de projets et associations. Intégration de bases de données et dashboards interactifs.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Carte Service : Domotique & Automatisation -->
+          <article class="hover-glow rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+            <div class="flex items-start gap-4">
+              <!-- Icône Maison connectée -->
+              <div class="shrink-0 text-cyanx-400">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
+                  <path d="M3 10l9-7 9 7v8a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-8z" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M9 17h6M9 13h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                  <circle cx="12" cy="9" r="2" fill="currentColor"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-lg">Domotique & Automatisation</h3>
+                <p class="mt-2 text-grayx-400">Systèmes domotiques basés sur ESP32. Contrôle et automatisation des appareils électroménagers.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Carte Service : Maintenance Électronique -->
+          <article class="hover-glow rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+            <div class="flex items-start gap-4">
+              <!-- Icône Outils -->
+              <div class="shrink-0 text-cyanx-400">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
+                  <path d="M4 13l6 6M3 10l7 7M14 3l7 7M11 6l7 7M6 21l3-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-lg">Maintenance Électronique</h3>
+                <p class="mt-2 text-grayx-400">Diagnostic et réparation de cartes et dispositifs électroniques. Maintenance préventive et corrective, optimisation de la durée de vie des équipements.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Carte Service : Optimisation & Sécurisation (bonus de synthèse) -->
+          <article class="hover-glow rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+            <div class="flex items-start gap-4">
+              <!-- Icône Speed/Sécurité -->
+              <div class="shrink-0 text-cyanx-400">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 21c4.97 0 9-4.03 9-9S16.97 3 12 3 3 7.03 3 12s4.03 9 9 9z" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M7 13l5-1 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-lg">Optimisation & Sécurisation</h3>
+                <p class="mt-2 text-grayx-400">Performance, disponibilité, monitoring et sécurité de bout en bout.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Projets -->
+    <section id="projets" class="relative py-20 md:py-28">
+      <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(800px 360px at 25% 0%, rgba(0,212,255,.08), rgba(10,16,32,0) 60%);"></div>
+
+      <div class="mx-auto px-6 lg:px-10 section-max">
+        <div class="flex items-end justify-between gap-6 flex-wrap">
+          <h2 class="text-2xl md:text-3xl font-bold">Projets</h2>
+          <p class="text-sm text-grayx-400">Cartes interactives + détails en modal</p>
+        </div>
+
+        <!-- Grille de projets -->
+        <div class="mt-8 grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-6">
+          <!-- Carte Projet (Clinique intelligente • Cisco Packet Tracer) -->
+          <article class="group rounded-2xl overflow-hidden border border-white/10 bg-white/[0.03] hover-glow">
+            <div class="relative aspect-[16/9] bg-gradient-to-br from-night-800 to-night-700">
+              <svg viewBox="0 0 400 225" class="absolute inset-0 w-full h-full">
+                <rect width="400" height="225" fill="#0f1739"/>
+                <g stroke="#2de1ff" stroke-opacity=".4">
+                  <path d="M30 70h110v30h90v-15h110" fill="none"/>
+                  <path d="M55 155h110v-25h100v-15h70" fill="none"/>
+                </g>
+                <g fill="#2de1ff" fill-opacity=".7">
+                  <circle cx="30" cy="70" r="2"/><circle cx="140" cy="70" r="2"/><circle cx="230" cy="100" r="2"/>
+                  <circle cx="340" cy="85" r="2"/><circle cx="55" cy="155" r="2"/><circle cx="165" cy="130" r="2"/>
+                </g>
+              </svg>
+              <div class="absolute inset-0 bg-gradient-to-t from-night-900/50 to-transparent"></div>
+              <span class="absolute top-3 left-3 text-[11px] px-2 py-1 rounded-md border border-cyanx-500/30 text-cyanx-400 bg-cyanx-500/10">IoT • Sécurité</span>
+            </div>
+            <div class="p-5">
+              <h3 class="font-semibold">Clinique intelligente (Cisco Packet Tracer)</h3>
+              <p class="mt-2 text-sm text-grayx-400">Simulation d’un environnement médical connecté avec contrôle mobile, caméras, capteurs et alertes.</p>
+              <button data-project="clinique" class="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-cyanx-500/20 border border-cyanx-500/40 text-cyanx-400 hover:text-white cta-glow focus-cyan">Détails
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-7-7l7 7-7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Carte Projet (DNS, Apache2, SSL) -->
+          <article class="group rounded-2xl overflow-hidden border border-white/10 bg-white/[0.03] hover-glow">
+            <div class="relative aspect-[16/9] bg-gradient-to-br from-night-800 to-night-700">
+              <svg viewBox="0 0 400 225" class="absolute inset-0 w-full h-full">
+                <rect width="400" height="225" fill="#0f1638"/>
+                <g stroke="#2de1ff" stroke-opacity=".4">
+                  <path d="M35 65h110v30h80v-15h100" fill="none"/>
+                  <path d="M55 155h110v-25h100v-15h60" fill="none"/>
+                </g>
+                <g fill="#2de1ff" fill-opacity=".7">
+                  <circle cx="35" cy="65" r="2"/><circle cx="145" cy="65" r="2"/><circle cx="225" cy="95" r="2"/>
+                  <circle cx="325" cy="80" r="2"/><circle cx="55" cy="155" r="2"/><circle cx="165" cy="130" r="2"/>
+                </g>
+              </svg>
+              <div class="absolute inset-0 bg-gradient-to-t from-night-900/50 to-transparent"></div>
+              <span class="absolute top-3 left-3 text-[11px] px-2 py-1 rounded-md border border-cyanx-500/30 text-cyanx-400 bg-cyanx-500/10">Web • Sécurisé</span>
+            </div>
+            <div class="p-5">
+              <h3 class="font-semibold">Configuration d’un serveur DNS, Apache2 et SSL</h3>
+              <p class="mt-2 text-sm text-grayx-400">Hébergement sécurisé avec DNS (Bind9), Apache2 et certificat SSL (OpenSSL) + page de test.</p>
+              <button data-project="webstack" class="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-cyanx-500/20 border border-cyanx-500/40 text-cyanx-400 hover:text-white cta-glow focus-cyan">Détails
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-7-7l7 7-7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Carte Projet (Proxmox VE) -->
+          <article class="group rounded-2xl overflow-hidden border border-white/10 bg-white/[0.03] hover-glow">
+            <div class="relative aspect-[16/9] bg-gradient-to-br from-night-800 to-night-700">
+              <svg viewBox="0 0 400 225" class="absolute inset-0 w-full h-full">
+                <rect width="400" height="225" fill="#0f1736"/>
+                <g stroke="#2de1ff" stroke-opacity=".4">
+                  <path d="M30 60h100v30h80v-15h120" fill="none"/>
+                  <path d="M50 160h110v-25h100v-15h70" fill="none"/>
+                </g>
+                <g fill="#2de1ff" fill-opacity=".7">
+                  <circle cx="30" cy="60" r="2"/><circle cx="130" cy="60" r="2"/><circle cx="210" cy="90" r="2"/>
+                  <circle cx="330" cy="75" r="2"/><circle cx="50" cy="160" r="2"/><circle cx="160" cy="135" r="2"/>
+                </g>
+              </svg>
+              <div class="absolute inset-0 bg-gradient-to-t from-night-900/50 to-transparent"></div>
+              <span class="absolute top-3 left-3 text-[11px] px-2 py-1 rounded-md border border-cyanx-500/30 text-cyanx-400 bg-cyanx-500/10">Virtualisation</span>
+            </div>
+            <div class="p-5">
+              <h3 class="font-semibold">TP Virtualisation avec Proxmox VE</h3>
+              <p class="mt-2 text-sm text-grayx-400">Installation, VM Debian/Ubuntu, conteneur LXC, réseau, interface web et sauvegardes BackupPC.</p>
+              <button data-project="proxmox" class="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-cyanx-500/20 border border-cyanx-500/40 text-cyanx-400 hover:text-white cta-glow focus-cyan">Détails
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-7-7l7 7-7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Carte Projet (Asterisk VoIP) -->
+          <article class="group rounded-2xl overflow-hidden border border-white/10 bg-white/[0.03] hover-glow">
+            <div class="relative aspect-[16/9] bg-gradient-to-br from-night-800 to-night-700">
+              <svg viewBox="0 0 400 225" class="absolute inset-0 w-full h-full">
+                <rect width="400" height="225" fill="#0f1838"/>
+                <!-- Motif réseau/téléphonie -->
+                <g stroke="#2de1ff" stroke-opacity=".4">
+                  <path d="M40 50h90v30h90v-15h90" fill="none"/>
+                  <path d="M60 150h100v-25h100v-15h60" fill="none"/>
+                </g>
+                <g fill="#2de1ff" fill-opacity=".7">
+                  <circle cx="40" cy="50" r="2"/><circle cx="130" cy="50" r="2"/><circle cx="220" cy="80" r="2"/>
+                  <circle cx="310" cy="65" r="2"/><circle cx="60" cy="150" r="2"/><circle cx="160" cy="125" r="2"/>
+                </g>
+              </svg>
+              <div class="absolute inset-0 bg-gradient-to-t from-night-900/50 to-transparent"></div>
+              <span class="absolute top-3 left-3 text-[11px] px-2 py-1 rounded-md border border-cyanx-500/30 text-cyanx-400 bg-cyanx-500/10">VoIP</span>
+            </div>
+            <div class="p-5">
+              <h3 class="font-semibold">Configuration et déploiement d'un serveur Asterisk</h3>
+              <p class="mt-2 text-sm text-grayx-400">Téléphonie IP opensource (VoIP) avec gestion d'appels, messagerie vocale et fonctionnalités avancées.</p>
+              <button data-project="asterisk" class="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-cyanx-500/20 border border-cyanx-500/40 text-cyanx-400 hover:text-white cta-glow focus-cyan">Détails
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-7-7l7 7-7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Carte Projet (Solaire IoT) -->
+          <article class="group rounded-2xl overflow-hidden border border-white/10 bg-white/[0.03] hover-glow">
+            <!-- Image de couverture en SVG (motif techno) -->
+            <div class="relative aspect-[16/9] bg-gradient-to-br from-night-800 to-night-700">
+              <svg viewBox="0 0 400 225" class="absolute inset-0 w-full h-full">
+                <defs>
+                  <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#0f1733"/>
+                    <stop offset="100%" stop-color="#121b3f"/>
+                  </linearGradient>
+                </defs>
+                <rect width="400" height="225" fill="url(#g1)"/>
+                <!-- Circuit lines -->
+                <g stroke="#2de1ff" stroke-opacity=".4">
+                  <path d="M20 40h80v40h80v-20h80" fill="none"/>
+                  <path d="M40 120h60v30h60v-10h60" fill="none"/>
+                </g>
+                <!-- Nodes -->
+                <g fill="#2de1ff" fill-opacity=".7">
+                  <circle cx="20" cy="40" r="2"/><circle cx="100" cy="40" r="2"/><circle cx="180" cy="80" r="2"/>
+                  <circle cx="260" cy="60" r="2"/><circle cx="40" cy="120" r="2"/><circle cx="100" cy="120" r="2"/>
+                  <circle cx="160" cy="150" r="2"/><circle cx="220" cy="140" r="2"/>
+                </g>
+              </svg>
+              <div class="absolute inset-0 bg-gradient-to-t from-night-900/50 to-transparent"></div>
+              <span class="absolute top-3 left-3 text-[11px] px-2 py-1 rounded-md border border-cyanx-500/30 text-cyanx-400 bg-cyanx-500/10">IoT</span>
+            </div>
+            <div class="p-5">
+              <h3 class="font-semibold">Système de Gestion d’Énergie Solaire (IoT)</h3>
+              <p class="mt-2 text-sm text-grayx-400">Capteurs RTD, INA219, YL-83, DSM501A, ESP32 + GSM, suivi temps réel.</p>
+              <button data-project="solaire" class="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-cyanx-500/20 border border-cyanx-500/40 text-cyanx-400 hover:text-white cta-glow focus-cyan">
+                Détails
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <path d="M5 12h14m-7-7l7 7-7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Carte Projet (Domotique ESP32) -->
+          <article class="group rounded-2xl overflow-hidden border border-white/10 bg-white/[0.03] hover-glow">
+            <div class="relative aspect-[16/9] bg-gradient-to-br from-night-800 to-night-700">
+              <svg viewBox="0 0 400 225" class="absolute inset-0 w-full h-full">
+                <rect width="400" height="225" fill="#101735"/>
+                <g stroke="#2de1ff" stroke-opacity=".4">
+                  <path d="M40 180h120v-80h160v-40h40" fill="none"/>
+                  <path d="M80 60h80v40h80v20h80" fill="none"/>
+                </g>
+                <g fill="#2de1ff" fill-opacity=".7">
+                  <circle cx="40" cy="180" r="2"/><circle cx="160" cy="180" r="2"/><circle cx="200" cy="100" r="2"/>
+                  <circle cx="360" cy="60" r="2"/><circle cx="80" cy="60" r="2"/><circle cx="240" cy="120" r="2"/>
+                </g>
+              </svg>
+              <div class="absolute inset-0 bg-gradient-to-t from-night-900/50 to-transparent"></div>
+              <span class="absolute top-3 left-3 text-[11px] px-2 py-1 rounded-md border border-cyanx-500/30 text-cyanx-400 bg-cyanx-500/10">Domotique</span>
+            </div>
+            <div class="p-5">
+              <h3 class="font-semibold">Domotique avec ESP32</h3>
+              <p class="mt-2 text-sm text-grayx-400">Contrôle et automatisation des appareils électroménagers.</p>
+              <button data-project="domotique" class="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-cyanx-500/20 border border-cyanx-500/40 text-cyanx-400 hover:text-white cta-glow focus-cyan">Détails
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-7-7l7 7-7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Carte Projet (iRedMail) -->
+          <article class="group rounded-2xl overflow-hidden border border-white/10 bg-white/[0.03] hover-glow">
+            <div class="relative aspect-[16/9] bg-gradient-to-br from-night-800 to-night-700">
+              <svg viewBox="0 0 400 225" class="absolute inset-0 w-full h-full">
+                <rect width="400" height="225" fill="#0f1530"/>
+                <g stroke="#2de1ff" stroke-opacity=".4">
+                  <path d="M50 60h80v40h80v-20h60" fill="none"/>
+                  <path d="M60 150h100v-30h100v-20h40" fill="none"/>
+                </g>
+                <g fill="#2de1ff" fill-opacity=".7">
+                  <circle cx="50" cy="60" r="2"/><circle cx="130" cy="60" r="2"/><circle cx="210" cy="80" r="2"/>
+                  <circle cx="270" cy="60" r="2"/><circle cx="60" cy="150" r="2"/><circle cx="160" cy="120" r="2"/>
+                </g>
+              </svg>
+              <div class="absolute inset-0 bg-gradient-to-t from-night-900/50 to-transparent"></div>
+              <span class="absolute top-3 left-3 text-[11px] px-2 py-1 rounded-md border border-cyanx-500/30 text-cyanx-400 bg-cyanx-500/10">iRedMail</span>
+            </div>
+            <div class="p-5">
+              <h3 class="font-semibold">Serveur de messagerie avec iRedMail</h3>
+              <p class="mt-2 text-sm text-grayx-400">Installation et configuration complètes avec Postfix, Dovecot, Roundcube, Amavis, SpamAssassin, Fail2ban, etc.</p>
+              <button data-project="messagerie" class="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-cyanx-500/20 border border-cyanx-500/40 text-cyanx-400 hover:text-white cta-glow focus-cyan">Détails
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-7-7l7 7-7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Carte Projet (Kounkoussou) -->
+          <article class="group rounded-2xl overflow-hidden border border-white/10 bg-white/[0.03] hover-glow">
+            <div class="relative aspect-[16/9] bg-gradient-to-br from-night-800 to-night-700">
+              <svg viewBox="0 0 400 225" class="absolute inset-0 w-full h-full">
+                <rect width="400" height="225" fill="#0f1635"/>
+                <g stroke="#2de1ff" stroke-opacity=".4">
+                  <path d="M30 70h90v30h90v-10h90" fill="none"/>
+                  <path d="M60 160h80v-20h120v-10h50" fill="none"/>
+                </g>
+                <g fill="#2de1ff" fill-opacity=".7">
+                  <circle cx="30" cy="70" r="2"/><circle cx="120" cy="70" r="2"/><circle cx="210" cy="100" r="2"/>
+                  <circle cx="300" cy="90" r="2"/><circle cx="60" cy="160" r="2"/><circle cx="140" cy="140" r="2"/>
+                </g>
+              </svg>
+              <div class="absolute inset-0 bg-gradient-to-t from-night-900/50 to-transparent"></div>
+              <span class="absolute top-3 left-3 text-[11px] px-2 py-1 rounded-md border border-cyanx-500/30 text-cyanx-400 bg-cyanx-500/10">Web App</span>
+            </div>
+            <div class="p-5">
+              <h3 class="font-semibold">Application Web “Kounkoussou”</h3>
+              <p class="mt-2 text-sm text-grayx-400">Gestion d’association et d’événements.</p>
+              <button data-project="kounkoussou" class="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-cyanx-500/20 border border-cyanx-500/40 text-cyanx-400 hover:text-white cta-glow focus-cyan">Détails
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-7-7l7 7-7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Carte Projet (Maintenance Électronique) -->
+          <article class="group rounded-2xl overflow-hidden border border-white/10 bg-white/[0.03] hover-glow">
+            <div class="relative aspect-[16/9] bg-gradient-to-br from-night-800 to-night-700">
+              <svg viewBox="0 0 400 225" class="absolute inset-0 w-full h-full">
+                <rect width="400" height="225" fill="#11183a"/>
+                <g stroke="#2de1ff" stroke-opacity=".4">
+                  <path d="M60 60h80v40h80v-10h80" fill="none"/>
+                  <path d="M40 140h100v-20h100v-10h60" fill="none"/>
+                </g>
+                <g fill="#2de1ff" fill-opacity=".7">
+                  <circle cx="60" cy="60" r="2"/><circle cx="140" cy="60" r="2"/><circle cx="220" cy="90" r="2"/>
+                  <circle cx="300" cy="80" r="2"/><circle cx="40" cy="140" r="2"/><circle cx="140" cy="120" r="2"/>
+                </g>
+              </svg>
+              <div class="absolute inset-0 bg-gradient-to-t from-night-900/50 to-transparent"></div>
+              <span class="absolute top-3 left-3 text-[11px] px-2 py-1 rounded-md border border-cyanx-500/30 text-cyanx-400 bg-cyanx-500/10">Électronique</span>
+            </div>
+            <div class="p-5">
+              <h3 class="font-semibold">Maintenance Électronique</h3>
+              <p class="mt-2 text-sm text-grayx-400">Diagnostic, réparation et optimisation des cartes électroniques.</p>
+              <button data-project="maintenance" class="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-cyanx-500/20 border border-cyanx-500/40 text-cyanx-400 hover:text-white cta-glow focus-cyan">Détails
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-7-7l7 7-7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Modals (détails projets) -->
+      <div id="modalBackdrop" class="fixed inset-0 hidden items-center justify-center p-6 z-40 modal-backdrop">
+        <div class="modal-content w-full max-w-2xl rounded-2xl border border-white/10 bg-night-800/95">
+          <div class="p-6">
+            <div class="flex items-start justify-between gap-6">
+              <div>
+                <h3 id="modalTitle" class="text-xl font-bold"></h3>
+                <p id="modalTag" class="mt-1 text-xs text-cyanx-400"></p>
+              </div>
+                <button id="modalClose" class="text-grayx-400 hover:text-white focus-cyan" aria-label="Fermer">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                  <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </button>
+            </div>
+            <div id="modalBody" class="mt-4 text-grayx-300 space-y-3"></div>
+            <div class="mt-6 flex justify-end">
+              <button id="modalOk" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-cyanx-500/20 border border-cyanx-500/40 text-cyanx-400 hover:text-white cta-glow focus-cyan">
+                Fermer
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Contact -->
+    <section id="contact" class="relative py-20 md:py-28">
+      <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(900px 380px at 80% 10%, rgba(0,212,255,.10), rgba(10,16,32,0) 60%);"></div>
+
+      <div class="mx-auto px-6 lg:px-10 section-max">
+        <div class="grid md:grid-cols-2 gap-10">
+          <!-- Formulaire (DEMO) -->
+          <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+            <h2 class="text-2xl md:text-3xl font-bold">Contact</h2>
+            <p class="mt-2 text-sm text-grayx-400">Formulaire démo — un message de confirmation s’affiche après envoi.</p>
+
+            <form id="contactForm" class="mt-6 space-y-4" autocomplete="off">
+              <div>
+                <label for="name" class="block text-sm mb-1">Nom</label>
+                <input id="name" name="name" required placeholder="Votre nom" class="w-full rounded-lg bg-night-800 border border-white/10 px-4 py-3 text-grayx-100 placeholder:text-grayx-600 focus-cyan" />
+              </div>
+              <div>
+                <label for="email" class="block text-sm mb-1">Email</label>
+                <input id="email" name="email" type="email" required placeholder="votre@email.com" class="w-full rounded-lg bg-night-800 border border-white/10 px-4 py-3 text-grayx-100 placeholder:text-grayx-600 focus-cyan" />
+              </div>
+              <div>
+                <label for="message" class="block text-sm mb-1">Message</label>
+                <textarea id="message" name="message" rows="4" required placeholder="Votre message..." class="w-full rounded-lg bg-night-800 border border-white/10 px-4 py-3 text-grayx-100 placeholder:text-grayx-600 focus-cyan"></textarea>
+              </div>
+              <button class="hover-glow inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-cyanx-500/20 border border-cyanx-500/40 text-cyanx-400 font-semibold focus-cyan">
+                Envoyer
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M5 12h14m-7-7l7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </form>
+
+            <!-- Toast de confirmation -->
+            <div id="toast" class="hidden mt-4 rounded-lg border border-cyanx-500/30 bg-cyanx-500/10 text-cyanx-400 px-4 py-3">
+              Merci ! Votre message de démo a bien été envoyé.
+            </div>
+          </div>
+
+          <!-- Coordonnées & Réseaux -->
+          <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+            <h3 class="font-semibold text-white/90">Coordonnées</h3>
+            <div class="mt-4 space-y-3 text-grayx-300">
+              <p><span class="text-grayx-500">Téléphone :</span> <a class="text-cyanx-400 hover:underline focus-cyan" href="tel:+221783305462">78 330 54 62</a></p>
+              <p><span class="text-grayx-500">Email :</span> <a class="text-cyanx-400 hover:underline focus-cyan" href="mailto:fanelamine330@gmail.com">fanelamine330@gmail.com</a></p>
+            </div>
+
+            <h3 class="mt-6 font-semibold text-white/90">Réseaux sociaux</h3>
+            <div class="mt-3 flex flex-wrap items-center gap-3">
+              <a target="_blank" rel="noopener noreferrer" class="hover-glow inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 focus-cyan" href="https://www.linkedin.com/in/lami-3ba844263">
+                <!-- Icône LinkedIn -->
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" class="text-cyanx-400">
+                  <path d="M4.98 3.5C4.98 4.6 4.1 5.5 3 5.5S1.02 4.6 1.02 3.5C1.02 2.4 1.9 1.5 3 1.5s1.98.9 1.98 2zM1.5 8h3V22h-3V8zM8.5 8h2.9v1.9h.04c.4-.8 1.4-1.9 3-1.9 3.2 0 3.8 2.1 3.8 4.8V22h-3v-6.1c0-1.5 0-3.4-2.1-3.4-2.1 0-2.5 1.6-2.5 3.3V22h-3V8z"/>
+                </svg>
+                LinkedIn
+              </a>
+              <a target="_blank" rel="noopener noreferrer" class="hover-glow inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 focus-cyan" href="https://github.com/moustapha-2">
+                <!-- Icône GitHub -->
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" class="text-cyanx-400">
+                  <path d="M12 .5C5.7.5.9 5.3.9 11.6c0 4.9 3.2 9 7.6 10.5.6.1.8-.3.8-.6v-2.1c-3.1.7-3.8-1.3-3.8-1.3-.5-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 3 .9.1-.6.4-1.1.7-1.4-2.5-.3-5.1-1.3-5.1-5.7 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2.9-.3 1.9-.4 2.8-.4s1.9.1 2.8.4c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.4-2.6 5.4-5.1 5.7.4.3.8 1 .8 2.1v3.1c0 .3.2.7.8.6 4.4-1.5 7.6-5.6 7.6-10.5C23.1 5.3 18.3.5 12 .5z"/>
+                </svg>
+                GitHub
+              </a>
+              <a target="_blank" rel="noopener noreferrer" class="hover-glow inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 focus-cyan" href="https://tiktok.com/@fanetech08">
+                <!-- Icône TikTok (note) -->
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" class="text-cyanx-400">
+                  <path d="M9 3v10.5a3.5 3.5 0 1 1-2-3.16V6l10-2v7.5a3.5 3.5 0 1 1-2-3.16V4.5L9 6"/>
+                </svg>
+                TikTok
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pied de page -->
+  <footer class="border-t border-white/5">
+    <div class="mx-auto px-6 lg:px-10 section-max py-8 text-sm text-grayx-500 flex flex-wrap items-center justify-between gap-3">
+      <p>© <span id="year"></span> Lamine Fane — Tous droits réservés.</p>
+      <p class="text-grayx-600">Conçu avec passion — Réseaux, IoT & Sécurité</p>
+    </div>
+  </footer>
+
+  <script>
+    // ----------------------------
+    // Utilitaires / Sélecteurs
+    // ----------------------------
+    const $ = (sel, scope = document) => scope.querySelector(sel);
+    const $$ = (sel, scope = document) => Array.from(scope.querySelectorAll(sel));
+
+    // ----------------------------
+    // Menu mobile (ouvrir/fermer)
+    // ----------------------------
+    const btnMenu = $('#btnMenu');
+    const mobileMenu = $('#mobileMenu');
+    btnMenu.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    // Fermer le menu quand on clique sur un lien
+    $$('#mobileMenu a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+    // ----------------------------
+    // CTA Téléchargement CV (DEMO)
+    // Génère un fichier .txt "CV - Lamine Fane.txt"
+    // ----------------------------
+    $('#btnCv').addEventListener('click', () => {
+      const content =
+`CV - Lamine Fane (DEMO)
+Titre: Technicien Supérieur en Réseaux & Sécurité IoT
+
+Compétences:
+- Réseaux (serveurs, routeurs, switches, VLAN, QoS)
+- Cybersécurité (hardening, segmentation, supervision)
+- IoT (ESP32, capteurs, GSM, télémétrie)
+- Web (sites responsives, dashboards, intégrations)
+
+Expériences:
+- Configuration et optimisation d'infrastructures réseau
+- Sécurisation d'environnements IoT
+- Développement d'applications métier
+
+Contact:
+Email: fanelamine330@gmail.com
+Téléphone: 78 330 54 62
+LinkedIn: www.linkedin.com/in/lami-3ba844263
+GitHub: github.com/moustapha2
+`;
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'CV - Lamine Fane (DEMO).txt'; // Démo coté navigateur
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    // ----------------------------
+    // Formulaire de contact (DEMO)
+    // Affiche un toast de confirmation local
+    // ----------------------------
+    const contactForm = $('#contactForm');
+    const toast = $('#toast');
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault(); // Démo : on n’envoie pas réellement
+      const name = $('#name').value.trim();
+      // Petits contrôles de base :
+      if (!name) { alert('Veuillez indiquer votre nom.'); return; }
+      toast.classList.remove('hidden');
+      toast.textContent = `Merci ${name} ! Votre message de démo a bien été envoyé.`;
+      contactForm.reset();
+      // Masquer le toast après quelques secondes
+      setTimeout(() => toast.classList.add('hidden'), 4000);
+    });
+
+    // ----------------------------
+    // Modals Projets
+    // ----------------------------
+    const modalBackdrop = $('#modalBackdrop');
+    const modalClose = $('#modalClose');
+    const modalOk = $('#modalOk');
+    const modalTitle = $('#modalTitle');
+    const modalTag = $('#modalTag');
+    const modalBody = $('#modalBody');
+
+    // Données des projets (texte des détails)
+    const projects = {
+      webstack: {
+        title: "Configuration d’un serveur DNS, Apache2 et SSL",
+        tag: "Bind9 • Apache2 • OpenSSL • HTTPS",
+        body: [
+          "Projet : mise en place d’un hébergement sécurisé.",
+          "DNS : gestion des noms de domaine avec Bind9.",
+          "Web : hébergement du site via Apache2.",
+          "SSL : certificat généré avec OpenSSL, trafic chiffré en HTTPS.",
+          "Page HTML de test pour valider l’environnement.",
+          "Objectif : accès fiable et sécurisé aux services web.",
+          "Compétences renforcées : admin système, sécurité web, services réseau.",
+          "Technologies : Bind9, Apache2, OpenSSL.",
+          "\"Transformons notre curiosité en compétences.\""
+        ]
+      },
+      asterisk: {
+        title: "Configuration et déploiement d'un serveur Asterisk",
+        tag: "VoIP • Asterisk • SIP • Ubuntu/Debian",
+        body: [
+          "Introduction — Asterisk est une solution open source pour la téléphonie IP (VoIP).",
+          "Objectif : gérer appels, messagerie vocale et fonctions avancées (vidéo, attente, transfert).",
+          "Fonctionnalités déployées : enregistrement utilisateurs SIP, appels internes/externes.",
+          "Messagerie vocale : boîte vocale, notification e-mail, menu vocal interactif.",
+          "En cours : appels vidéo (WebRTC/SIP), mise en attente (musique, files), transfert (aveugle/supervisé).",
+          "Outils & techno : Linux (Ubuntu/Debian), Asterisk, SIP, client Zoiper.",
+          "Conclusion : base stable en place, prochaines étapes pour enrichir la vidéo, l'attente et le transfert."
+        ]
+      },
+      solaire: {
+        title: "Système de Gestion d’Énergie Solaire (IoT)",
+        tag: "IoT • ESP32 • GSM • Capteurs (RTD, INA219, YL-83, DSM501A)",
+        body: [
+          "Suivi en temps réel des indicateurs énergétiques (tension, courant, température, humidité, particules).",
+          "Transmission des données via GSM et tableau de bord de supervision.",
+          "Alertes en cas d'anomalie et recommandations d'optimisation."
+        ]
+      },
+      domotique: {
+        title: "Domotique avec ESP32",
+        tag: "Domotique • ESP32 • Automatisation",
+        body: [
+          "Contrôle à distance des appareils électroménagers (relais, capteurs).",
+          "Scénarios d'automatisation et retour d'état en temps réel.",
+          "Sécurisation des échanges et journalisation."
+        ]
+      },
+      messagerie: {
+        title: "Serveur de messagerie avec iRedMail",
+        tag: "iRedMail • Postfix • Dovecot • Roundcube • Sécurité",
+        body: [
+          "Transformons notre curiosité en compétences concrètes !",
+          "Objectif : maîtriser l’autohébergement d’un service mail sécurisé.",
+          "Découverte et mise en œuvre : Postfix, Dovecot, Roundcube, Amavis, SpamAssassin, Fail2ban…",
+          "Bonnes pratiques : SSL/TLS, SPF, DKIM, DMARC.",
+          "Gestion des utilisateurs et des domaines via une interface web moderne.",
+          "Projet en cours de finalisation : renforce mes compétences en admin système, réseaux et cybersécurité.",
+          "Vos retours d’expérience iRedMail sont les bienvenus !"
+        ]
+      },
+      kounkoussou: {
+        title: "Application Web “Kounkoussou”",
+        tag: "Web App • Gestion d’association",
+        body: [
+          "Gestion des membres, cotisations et événements.",
+          "Vue tableau de bord et génération de rapports.",
+          "Interface moderne, mobile-first."
+        ]
+      },
+      maintenance: {
+        title: "Maintenance Électronique",
+        tag: "Électronique • Diagnostic & Réparation",
+        body: [
+          "Diagnostic et réparation de cartes électroniques.",
+          "Maintenance préventive et corrective.",
+          "Optimisation de la durée de vie des équipements."
+        ]
+      }
+    };
+
+    function openModal(key) {
+      const p = projects[key];
+      if (!p) return;
+      modalTitle.textContent = p.title;
+      modalTag.textContent = p.tag;
+      modalBody.innerHTML = '';
+      p.body.forEach(line => {
+        const li = document.createElement('p');
+        li.className = 'pl-5 relative before:content-[""] before:absolute before:left-0 before:top-2 before:w-2 before:h-2 before:rounded-full before:bg-cyanx-400 text-grayx-300';
+        li.textContent = line;
+        modalBody.appendChild(li);
+      });
+      modalBackdrop.classList.remove('hidden');
+      document.documentElement.classList.add('modal-open');
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.add('hidden');
+      document.documentElement.classList.remove('modal-open');
+    }
+
+    // Ouvrir au clic des boutons
+    $$('button[data-project]').forEach(btn => {
+      btn.addEventListener('click', () => openModal(btn.getAttribute('data-project')));
+    });
+    // Fermer la modal
+    modalClose.addEventListener('click', closeModal);
+    modalOk.addEventListener('click', closeModal);
+    modalBackdrop.addEventListener('click', (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+
+    // ----------------------------
+    // Année dynamique dans le footer
+    // ----------------------------
+    $('#year').textContent = new Date().getFullYear();
+
+    // ----------------------------
+    // Fond animé : réseau de particules connectées
+    // Objectif : ambiance techno, fluide et légère
+    // ----------------------------
+    const canvas = document.getElementById('bg-network');
+    const ctx = canvas.getContext('2d', { alpha: true });
+    let W, H, particles;
+    const P_COUNT = 70;         // Nombre de particules
+    const MAX_DIST = 140;       // Distance max pour dessiner une connexion
+    const SPEED = 0.35;         // Vitesse de déplacement
+    const CYAN = [45, 225, 255]; // Couleur cyan RGB
+
+    function resize() {
+      W = canvas.width = canvas.offsetWidth;
+      H = canvas.height = canvas.offsetHeight;
+      // Recréer des particules à la taille de l'écran
+      particles = Array.from({ length: P_COUNT }, () => ({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        vx: (Math.random() - .5) * SPEED,
+        vy: (Math.random() - .5) * SPEED,
+        r: 1 + Math.random() * 1.8
+      }));
+    }
+
+    window.addEventListener('resize', resize);
+    // Initialiser après le layout
+    setTimeout(resize, 0);
+
+    function step() {
+      if (!ctx) return;
+      ctx.clearRect(0, 0, W, H);
+
+      // Déplacer particules
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        // Rebonds bords
+        if (p.x < 0 || p.x > W) p.vx *= -1;
+        if (p.y < 0 || p.y > H) p.vy *= -1;
+      }
+
+      // Dessiner connections
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const a = particles[i], b = particles[j];
+          const dx = a.x - b.x, dy = a.y - b.y;
+          const d2 = dx*dx + dy*dy;
+          if (d2 < MAX_DIST * MAX_DIST) {
+            const t = 1 - Math.sqrt(d2) / MAX_DIST; // intensité
+            ctx.strokeStyle = `rgba(${CYAN[0]},${CYAN[1]},${CYAN[2]},${0.25 * t})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      // Dessiner particules (points)
+      for (const p of particles) {
+        ctx.fillStyle = `rgba(${CYAN[0]},${CYAN[1]},${CYAN[2]},.7)`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97f1ce98e2b355aa',t:'MTc1Nzg3MzA2OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
